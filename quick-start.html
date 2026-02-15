@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Start Guide - Vendex</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .guide-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        .guide-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .guide-header h1 {
+            font-size: 3rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        .credentials-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .credentials-box h3 {
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+        .credential-item {
+            background: var(--dark-bg);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            font-family: 'Courier New', monospace;
+        }
+        .workflow-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .workflow-section h2 {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+        .step-item {
+            background: var(--dark-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #667eea;
+        }
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+        .btn-home {
+            display: inline-block;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="guide-container">
+        <div class="guide-header">
+            <h1>🚀 Quick Start Guide</h1>
+            <p style="color: var(--text-secondary); font-size: 1.2rem;">Follow these steps to test the complete marketplace workflow</p>
+        </div>
+
+        <!-- Admin Credentials -->
+        <div class="credentials-box">
+            <h3>🔑 Default Admin Credentials</h3>
+            <div class="credential-item">
+                <strong>Email:</strong>kathir2735@gmail.com
+            </div>
+            <div class="credential-item">
+                <strong>Password:</strong> 27032005iamkr27@
+            </div>
+        </div>
+
+        <!-- Test Workflow -->
+        <div class="workflow-section">
+            <h2>📋 Complete Test Workflow</h2>
+            
+            <div class="step-item">
+                <span class="step-number">1</span>
+                <strong>Register a Seller</strong>
+                <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    Go to Seller → Register → Fill form with test data → Submit<br>
+                    <em>Note: Status will be "Pending Approval"</em>
+                </p>
+            </div>
+
+            <div class="step-item">
+                <span class="step-number">2</span>
+                <strong>Register a Transport Provider</strong>
+                <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    Go to Transport → Register → Fill form with test data → Submit<br>
+                    <em>Note: Status will be "Pending Approval"</em>
+                </p>
+            </div>
+
+            <div class="step-item">
+                <span class="step-number">3</span>
+                <strong>Admin Approves Both</strong>
+                <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    Login as Admin → See pending registrations → Click "Approve" for both<br>
+                    <em>Now seller and transport can login!</em>
+                </p>
+            </div>
+
+            <div class="step-item">
+                <span class="step-number">4</span>
+                <strong>Seller Adds Products</strong>
+                <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    Login as Seller → Click "+ Add New Product" → Fill details → Save<br>
+                    <em>Add 2-3 products for testing</em>
+                </p>
+            </div>
+
+            <div class="step-item">
+                <span class="step-number">5</span>
+                <strong>Buyer Registers & Orders</strong>
+                <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    Go to Buyer → Register (no approval needed) → Login → Browse products → Place order<br>
+                    <em>Buyers can register and shop immediately!</em>
+                </p>
+            </div>
+
+            <div class="step-item">
+                <span class="step-number">6</span>
+                <strong>Seller Books Transport</strong>
+                <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    Login as Seller → See order in "Orders Received" → Click "Book Transport" → Select transport → Confirm<br>
+                    <em>This creates a booking for the transport provider</em>
+                </p>
+            </div>
+
+            <div class="step-item">
+                <span class="step-number">7</span>
+                <strong>Transport Views Bookings</strong>
+                <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    Login as Transport → See all delivery bookings with full details<br>
+                    <em>Transport can see buyer address, order details, etc.</em>
+                </p>
+            </div>
+
+            <div class="step-item">
+                <span class="step-number">8</span>
+                <strong>Admin Monitors Everything</strong>
+                <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    Login as Admin → View all products, orders, and marketplace activity<br>
+                    <em>Admin has complete oversight of the marketplace</em>
+                </p>
+            </div>
+        </div>
+
+        <!-- Sample Test Data -->
+        <div class="workflow-section">
+            <h2>📝 Sample Test Data</h2>
+            
+            <h3 style="color: var(--text-primary); margin-bottom: 1rem;">Seller Registration</h3>
+            <div class="credential-item">Name: John Seller</div>
+            <div class="credential-item">Email: seller@test.com</div>
+            <div class="credential-item">Password: seller123</div>
+            <div class="credential-item">Business Name: John's Electronics</div>
+            <div class="credential-item">Phone: +91 9876543210</div>
+            <div class="credential-item">Address: 123 Market Street, City</div>
+
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Transport Registration</h3>
+            <div class="credential-item">Name: Mike Driver</div>
+            <div class="credential-item">Email: transport@test.com</div>
+            <div class="credential-item">Password: transport123</div>
+            <div class="credential-item">Company Name: Fast Delivery Co.</div>
+            <div class="credential-item">Phone: +91 9876543211</div>
+            <div class="credential-item">Vehicle Type: Van</div>
+            <div class="credential-item">Vehicle Number: MH-01-AB-1234</div>
+
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Buyer Registration</h3>
+            <div class="credential-item">Name: Sarah Buyer</div>
+            <div class="credential-item">Email: buyer@test.com</div>
+            <div class="credential-item">Password: buyer123</div>
+            <div class="credential-item">Phone: +91 9876543212</div>
+            <div class="credential-item">Address: 456 Customer Lane, City</div>
+
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 1rem;">Sample Products</h3>
+            <div class="credential-item">Product 1: Premium Headphones | ₹2,999 | Wireless with noise cancellation</div>
+            <div class="credential-item">Product 2: Smart Watch | ₹4,999 | Fitness tracking and notifications</div>
+            <div class="credential-item">Product 3: Bluetooth Speaker | ₹1,999 | Portable with 12-hour battery</div>
+        </div>
+
+        <!-- Features -->
+        <div class="workflow-section">
+            <h2>✨ Key Features to Test</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 0.5rem 0; color: var(--text-secondary);">
+                    ✅ Seller/Transport can't login before admin approval
+                </li>
+                <li style="padding: 0.5rem 0; color: var(--text-secondary);">
+                    ✅ Buyers can register and login immediately
+                </li>
+                <li style="padding: 0.5rem 0; color: var(--text-secondary);">
+                    ✅ Only approved sellers' products appear for buyers
+                </li>
+                <li style="padding: 0.5rem 0; color: var(--text-secondary);">
+                    ✅ Real-time statistics update on all dashboards
+                </li>
+                <li style="padding: 0.5rem 0; color: var(--text-secondary);">
+                    ✅ Product CRUD operations (Create, Read, Update, Delete)
+                </li>
+                <li style="padding: 0.5rem 0; color: var(--text-secondary);">
+                    ✅ Order tracking across buyer and seller dashboards
+                </li>
+                <li style="padding: 0.5rem 0; color: var(--text-secondary);">
+                    ✅ Transport booking system with order details
+                </li>
+                <li style="padding: 0.5rem 0; color: var(--text-secondary);">
+                    ✅ All data persists in LocalStorage
+                </li>
+            </ul>
+        </div>
+
+        <!-- Tips -->
+        <div class="workflow-section">
+            <h2>💡 Pro Tips</h2>
+            <div class="step-item">
+                <strong>Reset All Data</strong>
+                <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    Open browser console (F12) and run: <code style="background: var(--dark-bg); padding: 0.25rem 0.5rem; border-radius: 5px;">localStorage.clear()</code>
+                </p>
+            </div>
+            <div class="step-item">
+                <strong>View Stored Data</strong>
+                <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    Open browser console and run: <code style="background: var(--dark-bg); padding: 0.25rem 0.5rem; border-radius: 5px;">console.log(localStorage)</code>
+                </p>
+            </div>
+            <div class="step-item">
+                <strong>Test Multiple Users</strong>
+                <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    Use different browser profiles or incognito windows to test multiple users simultaneously
+                </p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="index.html" class="btn-home">🏠 Go to Vendex Home</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - Vendex</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                🛍️ Vendex
+            </a>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link">Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="auth-container">
+        <div class="auth-box fade-in">
+            <a href="index.html" class="back-link">← Back to Home</a>
+            <div class="auth-header">
+                <div class="auth-icon">🔐</div>
+                <h2>Admin Portal</h2>
+                <p>Secure administrative access</p>
+            </div>
+            
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="email">Admin Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required 
+                        placeholder="Enter admin email"
+                        autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Admin Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        required 
+                        placeholder="Enter admin password"
+                        autocomplete="current-password">
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-full">Secure Login</button>
+            </form>
+            
+            <div class="auth-footer">
+                <p style="color: var(--text-muted); font-size: 0.85rem;">
+                    🔒 This is a secure administrative portal. Unauthorized access is prohibited.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Vendex. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Check if already logged in
+        checkAndRedirectSession();
+
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            const result = loginAdmin(email, password);
+            
+            if (result.success) {
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                showAlert(result.message, 'error');
+                // Clear password field on failed attempt
+                document.getElementById('password').value = '';
+            }
+        });
+
+        // Update activity on interaction
+        document.addEventListener('click', updateActivity);
+        document.addEventListener('keypress', updateActivity);
+    </script>
+</body>
+</html>

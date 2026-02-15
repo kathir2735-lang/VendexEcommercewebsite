@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Dashboard - Vendex</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="dashboard-title">
+                <h1>🚚 Transport Dashboard</h1>
+            </div>
+            <div class="user-info">
+                <span class="user-name" id="transportName"></span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">📦</span>
+                    </div>
+                    <div class="stat-value" id="totalBookings">0</div>
+                    <div class="stat-label">Total Bookings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">⏳</span>
+                    </div>
+                    <div class="stat-value" id="pendingBookings">0</div>
+                    <div class="stat-label">Pending Deliveries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">🚗</span>
+                    </div>
+                    <div class="stat-value" id="vehicleType">-</div>
+                    <div class="stat-label">Vehicle Type</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">🔢</span>
+                    </div>
+                    <div class="stat-value" id="vehicleNumber">-</div>
+                    <div class="stat-label">Vehicle Number</div>
+                </div>
+            </div>
+
+            <!-- Booking Requests Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Delivery Bookings</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Order ID</th>
+                                <th>Product</th>
+                                <th>Seller</th>
+                                <th>Buyer</th>
+                                <th>Delivery Address</th>
+                                <th>Total Amount</th>
+                                <th>Status</th>
+                                <th>Booked On</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <!-- Dynamic content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Company Information -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Company Information</h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div>
+                        <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Company Name</p>
+                        <p style="font-size: 1.1rem; font-weight: 600;" id="companyName">-</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Contact Person</p>
+                        <p style="font-size: 1.1rem; font-weight: 600;" id="contactPerson">-</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Phone Number</p>
+                        <p style="font-size: 1.1rem; font-weight: 600;" id="phoneNumber">-</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Email</p>
+                        <p style="font-size: 1.1rem; font-weight: 600;" id="emailAddress">-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Check if transport is logged in
+        const currentUser = getCurrentUser();
+        if (!currentUser || currentUser.role !== 'transport') {
+            window.location.href = 'transport-login.html';
+        }
+
+        document.getElementById('transportName').textContent = currentUser.companyName;
+
+        function loadDashboard() {
+            loadStats();
+            loadBookings();
+            loadCompanyInfo();
+        }
+
+        function loadStats() {
+            const bookings = getBookingsByTransport(currentUser.id);
+            const pendingBookings = bookings.filter(b => b.status === 'pending');
+
+            document.getElementById('totalBookings').textContent = bookings.length;
+            document.getElementById('pendingBookings').textContent = pendingBookings.length;
+            document.getElementById('vehicleType').textContent = currentUser.vehicleType;
+            document.getElementById('vehicleNumber').textContent = currentUser.vehicleNumber;
+        }
+
+        function loadBookings() {
+            const bookings = getBookingsByTransport(currentUser.id);
+            const tbody = document.getElementById('bookingsTableBody');
+
+            if (bookings.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9"><div class="empty-state"><div class="empty-state-icon">📦</div><p>No bookings received yet</p></div></td></tr>';
+                return;
+            }
+
+            const orders = JSON.parse(localStorage.getItem('orders'));
+            const buyers = JSON.parse(localStorage.getItem('buyers'));
+
+            tbody.innerHTML = bookings.map(booking => {
+                const order = orders.find(o => o.id === booking.orderId);
+                if (!order) return '';
+
+                const product = getProductById(order.productId);
+                const seller = getSellerById(order.sellerId);
+                const buyer = buyers.find(b => b.id === order.buyerId);
+                
+                return `
+                    <tr>
+                        <td>${booking.id.substring(0, 8)}...</td>
+                        <td>${order.id.substring(0, 8)}...</td>
+                        <td>${product ? product.name : 'Unknown'}</td>
+                        <td>${seller ? seller.businessName : 'Unknown'}</td>
+                        <td>${buyer ? buyer.name : 'Unknown'}</td>
+                        <td>${buyer ? buyer.address : 'N/A'}</td>
+                        <td>₹${order.totalPrice.toFixed(2)}</td>
+                        <td><span class="status-badge status-${booking.status}">${booking.status}</span></td>
+                        <td>${new Date(booking.createdAt).toLocaleDateString()}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function loadCompanyInfo() {
+            document.getElementById('companyName').textContent = currentUser.companyName;
+            document.getElementById('contactPerson').textContent = currentUser.name;
+            document.getElementById('phoneNumber').textContent = currentUser.phone;
+            document.getElementById('emailAddress').textContent = currentUser.email;
+        }
+
+        // Load dashboard on page load
+        loadDashboard();
+    </script>
+</body>
+</html>

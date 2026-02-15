@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Login - Vendex</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                🛍️ Vendex
+            </a>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="seller-register.html" class="nav-link">Register as Seller</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="auth-container">
+        <div class="auth-box fade-in">
+            <a href="index.html" class="back-link">← Back to Home</a>
+            <div class="auth-header">
+                <div class="auth-icon">🏪</div>
+                <h2>Seller Login</h2>
+                <p>Access your seller dashboard</p>
+            </div>
+            
+            <form id="sellerLoginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="your@business.com" autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password" autocomplete="current-password">
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-full">Login</button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>New seller? <a href="seller-register.html">Register your business</a></p>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 1rem;">
+                    Note: Your account must be approved by admin before you can login.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Vendex. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Check if already logged in
+        checkAndRedirectSession();
+
+        document.getElementById('sellerLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            const result = loginSeller(email, password);
+            
+            if (result.success) {
+                window.location.href = 'seller-dashboard.html';
+            } else {
+                showAlert(result.message, 'error');
+            }
+        });
+
+        // Update activity on interaction
+        document.addEventListener('click', updateActivity);
+        document.addEventListener('keypress', updateActivity);
+    </script>
+</body>
+</html>

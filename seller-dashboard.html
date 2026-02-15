@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard - Vendex</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="dashboard-title">
+                <h1>🏪 Seller Dashboard</h1>
+            </div>
+            <div class="user-info">
+                <span class="user-name" id="sellerName"></span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">📦</span>
+                    </div>
+                    <div class="stat-value" id="myProductsCount">0</div>
+                    <div class="stat-label">My Products</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">🛒</span>
+                    </div>
+                    <div class="stat-value" id="myOrdersCount">0</div>
+                    <div class="stat-label">Orders Received</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">💰</span>
+                    </div>
+                    <div class="stat-value" id="totalRevenue">₹0</div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">🚚</span>
+                    </div>
+                    <div class="stat-value" id="bookedTransports">0</div>
+                    <div class="stat-label">Transports Booked</div>
+                </div>
+            </div>
+
+            <!-- My Products Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">My Products</h2>
+                    <button class="btn-secondary" onclick="openAddProductModal()">+ Add New Product</button>
+                </div>
+                <div class="product-grid" id="productsGrid">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Orders Received</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Product</th>
+                                <th>Buyer</th>
+                                <th>Quantity</th>
+                                <th>Total Price</th>
+                                <th>Transport</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Dynamic content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Add New Product</h3>
+                <button class="close-modal" onclick="closeProductModal()">×</button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" required placeholder="Enter product name">
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Price (₹)</label>
+                    <input type="number" id="productPrice" step="0.01" required placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" required placeholder="Describe your product"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productImage">Product Image</label>
+                    <input type="file" id="productImage" accept="image/*">
+                    <img id="imagePreview" style="max-width: 100%; margin-top: 10px; border-radius: 10px; display: none;">
+                </div>
+                <button type="submit" class="btn-primary">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Book Transport Modal -->
+    <div id="transportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Book Transport</h3>
+                <button class="close-modal" onclick="closeTransportModal()">×</button>
+            </div>
+            <form id="transportForm">
+                <input type="hidden" id="bookingOrderId">
+                <div class="form-group">
+                    <label for="transportSelect">Select Transport Provider</label>
+                    <select id="transportSelect" required>
+                        <option value="">Choose a transport provider</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Book Transport</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Check if seller is logged in
+        const currentUser = getCurrentUser();
+        if (!currentUser || currentUser.role !== 'seller') {
+            window.location.href = 'seller-login.html';
+        }
+
+        document.getElementById('sellerName').textContent = currentUser.businessName;
+
+        let editingProductId = null;
+
+        function loadDashboard() {
+            loadStats();
+            loadProducts();
+            loadOrders();
+        }
+
+        function loadStats() {
+            const products = getProductsBySeller(currentUser.id);
+            const orders = getOrdersBySeller(currentUser.id);
+            const bookedOrders = orders.filter(o => o.transportBooked);
+            const revenue = orders.reduce((sum, order) => sum + order.totalPrice, 0);
+
+            document.getElementById('myProductsCount').textContent = products.length;
+            document.getElementById('myOrdersCount').textContent = orders.length;
+            document.getElementById('totalRevenue').textContent = `₹${revenue.toFixed(2)}`;
+            document.getElementById('bookedTransports').textContent = bookedOrders.length;
+        }
+
+        function loadProducts() {
+            const products = getProductsBySeller(currentUser.id);
+            const grid = document.getElementById('productsGrid');
+
+            if (products.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📦</div><p>No products added yet. Click "Add New Product" to get started!</p></div>';
+                return;
+            }
+
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">₹${product.price.toFixed(2)}</div>
+                        <button class="btn-action" onclick="editProduct('${product.id}')">Edit</button>
+                        <button class="btn-delete" onclick="handleDeleteProduct('${product.id}')">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadOrders() {
+            const orders = getOrdersBySeller(currentUser.id);
+            const tbody = document.getElementById('ordersTableBody');
+            const buyers = JSON.parse(localStorage.getItem('buyers'));
+
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><div class="empty-state-icon">🛒</div><p>No orders received yet</p></div></td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = orders.map(order => {
+                const product = getProductById(order.productId);
+                const buyer = buyers.find(b => b.id === order.buyerId);
+                
+                return `
+                    <tr>
+                        <td>${order.id.substring(0, 8)}...</td>
+                        <td>${product ? product.name : 'Unknown'}</td>
+                        <td>${buyer ? buyer.name : 'Unknown'}</td>
+                        <td>${order.quantity}</td>
+                        <td>₹${order.totalPrice.toFixed(2)}</td>
+                        <td>${order.transportBooked ? '✅ Booked' : '❌ Not Booked'}</td>
+                        <td>
+                            ${!order.transportBooked ? `<button class="btn-action" onclick="openBookTransportModal('${order.id}')">Book Transport</button>` : '<span style="color: var(--success-color);">Transport Booked</span>'}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openAddProductModal() {
+            editingProductId = null;
+            document.getElementById('modalTitle').textContent = 'Add New Product';
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        function editProduct(productId) {
+            editingProductId = productId;
+            const product = getProductById(productId);
+            
+            document.getElementById('modalTitle').textContent = 'Edit Product';
+            document.getElementById('productId').value = productId;
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productDescription').value = product.description;
+            
+            if (product.image) {
+                document.getElementById('imagePreview').src = product.image;
+                document.getElementById('imagePreview').style.display = 'block';
+            }
+            
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function handleDeleteProduct(productId) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                deleteProduct(productId);
+                showAlert('Product deleted successfully', 'success');
+                loadDashboard();
+            }
+        }
+
+        // Image preview
+        document.getElementById('productImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('imagePreview').src = e.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('productForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const imageFile = document.getElementById('productImage').files[0];
+            const imageData = await handleImageUpload(imageFile);
+            
+            const productData = {
+                name: document.getElementById('productName').value,
+                price: document.getElementById('productPrice').value,
+                description: document.getElementById('productDescription').value,
+                image: imageData
+            };
+            
+            let result;
+            if (editingProductId) {
+                result = updateProduct(editingProductId, productData);
+            } else {
+                result = addProduct(productData, currentUser.id);
+            }
+            
+            if (result.success) {
+                showAlert(result.message, 'success');
+                closeProductModal();
+                loadDashboard();
+            } else {
+                showAlert(result.message, 'error');
+            }
+        });
+
+        function openBookTransportModal(orderId) {
+            document.getElementById('bookingOrderId').value = orderId;
+            
+            // Load approved transports
+            const transports = getApprovedTransports();
+            const select = document.getElementById('transportSelect');
+            
+            select.innerHTML = '<option value="">Choose a transport provider</option>' + 
+                transports.map(t => `<option value="${t.id}">${t.companyName} - ${t.vehicleType} (${t.vehicleNumber})</option>`).join('');
+            
+            document.getElementById('transportModal').classList.add('active');
+        }
+
+        function closeTransportModal() {
+            document.getElementById('transportModal').classList.remove('active');
+        }
+
+        document.getElementById('transportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const orderId = document.getElementById('bookingOrderId').value;
+            const transportId = document.getElementById('transportSelect').value;
+            
+            const result = bookTransport(orderId, transportId, currentUser.id);
+            
+            if (result.success) {
+                showAlert(result.message, 'success');
+                closeTransportModal();
+                loadDashboard();
+            } else {
+                showAlert(result.message, 'error');
+            }
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        // Load dashboard on page load
+        loadDashboard();
+    </script>
+</body>
+</html>

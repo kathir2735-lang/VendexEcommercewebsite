@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Registration - Vendex</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                🛍️ Vendex
+            </a>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="transport-login.html" class="nav-link">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="auth-container">
+        <div class="auth-box fade-in">
+            <a href="transport-login.html" class="back-link">← Back to Login</a>
+            <div class="auth-header">
+                <div class="auth-icon">🚚</div>
+                <h2>Register Transport Service</h2>
+                <p>Join Vendex's delivery network</p>
+            </div>
+            
+            <div class="alert alert-warning" style="margin-bottom: 1.5rem;">
+                <strong>📋 Approval Required:</strong> Your registration will be reviewed by our admin team. You'll be able to login once approved.
+            </div>
+            
+            <form id="transportRegisterForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe" autocomplete="name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="your@transport.com" autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Create a strong password" autocomplete="new-password" minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label for="companyName">Company Name</label>
+                    <input type="text" id="companyName" name="companyName" required placeholder="Your Transport Company" autocomplete="organization">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+91 1234567890" autocomplete="tel">
+                </div>
+                
+                <div class="form-group">
+                    <label for="vehicleType">Vehicle Type</label>
+                    <select id="vehicleType" name="vehicleType" required>
+                        <option value="">Select vehicle type</option>
+                        <option value="Bike">Bike</option>
+                        <option value="Car">Car</option>
+                        <option value="Van">Van</option>
+                        <option value="Truck">Truck</option>
+                        <option value="Mini Truck">Mini Truck</option>
+                        <option value="Tempo">Tempo</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="vehicleNumber">Vehicle Number</label>
+                    <input type="text" id="vehicleNumber" name="vehicleNumber" required placeholder="MH-01-AB-1234" style="text-transform: uppercase;">
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-full">Submit for Approval</button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Already registered? <a href="transport-login.html">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Vendex. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Check if already logged in
+        checkAndRedirectSession();
+
+        document.getElementById('transportRegisterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                companyName: document.getElementById('companyName').value,
+                phone: document.getElementById('phone').value,
+                vehicleType: document.getElementById('vehicleType').value,
+                vehicleNumber: document.getElementById('vehicleNumber').value.toUpperCase()
+            };
+            
+            const result = registerTransport(formData);
+            
+            if (result.success) {
+                showAlert(result.message, 'success');
+                setTimeout(() => {
+                    window.location.href = 'transport-login.html';
+                }, 2500);
+            } else {
+                showAlert(result.message, 'error');
+            }
+        });
+    </script>
+</body>
+</html>

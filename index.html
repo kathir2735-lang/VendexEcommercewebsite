@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendex - Your Premier Shopping Destination</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Premium Header -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                🛍️ Vendex
+            </a>
+            <nav class="header-nav">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#business" class="nav-link">For Business</a>
+                <a href="buyer-login.html" class="btn btn-primary btn-sm">Get Started</a>
+                
+                <!-- Hamburger Menu -->
+                <div class="hamburger-menu">
+                    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Premium Sidebar Menu -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar-menu" id="sidebarMenu">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="sidebar-close" id="sidebarClose">×</button>
+        </div>
+        <div class="sidebar-content">
+            <div class="sidebar-section">
+                <h3>Customer</h3>
+                <a href="buyer-login.html" class="sidebar-link">
+                    <span class="icon">🛍️</span>
+                    <span>Shop Now</span>
+                </a>
+                <a href="buyer-register.html" class="sidebar-link">
+                    <span class="icon">📝</span>
+                    <span>Create Account</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Business Access</h3>
+                <a href="seller-login.html" class="sidebar-link">
+                    <span class="icon">🏪</span>
+                    <span>Seller Login</span>
+                </a>
+                <a href="transport-login.html" class="sidebar-link">
+                    <span class="icon">🚚</span>
+                    <span>Transport Login</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Administration</h3>
+                <a href="admin-login.html" class="sidebar-link">
+                    <span class="icon">🔐</span>
+                    <span>Admin Portal</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Premium Hero Section -->
+            <section class="hero-section">
+                <h1 class="hero-title">Welcome to Vendex</h1>
+                <p class="hero-subtitle">Discover amazing products from trusted sellers. Shop with confidence and enjoy seamless delivery with our verified transport partners.</p>
+                <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem;">
+                    <a href="buyer-login.html" class="btn btn-primary btn-lg">Start Shopping</a>
+                    <a href="buyer-register.html" class="btn btn-secondary btn-lg">Create Account</a>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features" style="margin-top: 5rem;">
+                <h2 style="text-align: center; font-size: 3rem; margin-bottom: 1rem; color: var(--text-primary); font-weight: 800; letter-spacing: -1px;">Why Choose Vendex?</h2>
+                <p style="text-align: center; color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 4rem; max-width: 700px; margin-left: auto; margin-right: auto;">Experience the future of online shopping with our premium marketplace platform</p>
+                <div class="product-grid">
+                    <div class="product-card" style="cursor: default;">
+                        <div style="padding: 2.5rem; text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: 1.5rem;">🛡️</div>
+                            <h3 style="font-size: 1.5rem; margin-bottom: 1rem; font-weight: 700; letter-spacing: -0.3px;">Secure Shopping</h3>
+                            <p style="color: var(--text-secondary); line-height: 1.8;">Shop with confidence. All sellers are verified by our admin team to ensure quality and authenticity.</p>
+                        </div>
+                    </div>
+                    <div class="product-card" style="cursor: default;">
+                        <div style="padding: 2.5rem; text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: 1.5rem;">🚚</div>
+                            <h3 style="font-size: 1.5rem; margin-bottom: 1rem; font-weight: 700; letter-spacing: -0.3px;">Fast Delivery</h3>
+                            <p style="color: var(--text-secondary); line-height: 1.8;">Reliable transport partners ensure your orders arrive on time, every time.</p>
+                        </div>
+                    </div>
+                    <div class="product-card" style="cursor: default;">
+                        <div style="padding: 2.5rem; text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: 1.5rem;">💳</div>
+                            <h3 style="font-size: 1.5rem; margin-bottom: 1rem; font-weight: 700; letter-spacing: -0.3px;">Easy Checkout</h3>
+                            <p style="color: var(--text-secondary); line-height: 1.8;">Simple and intuitive ordering process. Track your orders with ease.</p>
+                        </div>
+                    </div>
+                    <div class="product-card" style="cursor: default;">
+                        <div style="padding: 2.5rem; text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: 1.5rem;">⭐</div>
+                            <h3 style="font-size: 1.5rem; margin-bottom: 1rem; font-weight: 700; letter-spacing: -0.3px;">Quality Products</h3>
+                            <p style="color: var(--text-secondary); line-height: 1.8;">Browse products from approved sellers with guaranteed quality standards.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" style="margin-top: 6rem;">
+                <div style="background: white; padding: 4rem; border-radius: 24px; border: 1px solid var(--border-light); box-shadow: var(--shadow-xl);">
+                    <h2 style="text-align: center; font-size: 3rem; margin-bottom: 2rem; color: var(--text-primary); font-weight: 800; letter-spacing: -1px;">About Vendex</h2>
+                    <p style="text-align: center; max-width: 900px; margin: 0 auto 3rem; color: var(--text-secondary); line-height: 2; font-size: 1.2rem;">
+                        Vendex is a comprehensive multi-role marketplace platform connecting buyers with verified sellers and reliable transport providers. 
+                        Our platform ensures quality, security, and seamless transactions for all users. Whether you're shopping for products or looking to 
+                        grow your business, Vendex provides the tools and trust you need.
+                    </p>
+                    <div style="text-align: center;">
+                        <a href="buyer-register.html" class="btn btn-primary btn-lg">Join Vendex Today</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Business Section -->
+            <section id="business" style="margin-top: 6rem;">
+                <h2 style="text-align: center; font-size: 3rem; margin-bottom: 1rem; color: var(--text-primary); font-weight: 800; letter-spacing: -1px;">For Businesses</h2>
+                <p style="text-align: center; color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 4rem; max-width: 700px; margin-left: auto; margin-right: auto;">Grow your business with Vendex's powerful platform</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem;">
+                    <div style="background: white; padding: 3rem; border-radius: 24px; border: 1px solid var(--border-light); box-shadow: var(--shadow-xl); transition: all 0.3s ease;">
+                        <div style="font-size: 3.5rem; margin-bottom: 1.5rem;">🏪</div>
+                        <h3 style="font-size: 2rem; margin-bottom: 1.25rem; font-weight: 800; letter-spacing: -0.5px;">For Sellers</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8; font-size: 1.05rem;">List your products and reach thousands of customers. Get approved by our admin team and start selling today.</p>
+                        <a href="seller-login.html" class="btn btn-primary" style="width: 100%; text-align: center;">Seller Portal</a>
+                    </div>
+                    <div style="background: white; padding: 3rem; border-radius: 24px; border: 1px solid var(--border-light); box-shadow: var(--shadow-xl); transition: all 0.3s ease;">
+                        <div style="font-size: 3.5rem; margin-bottom: 1.5rem;">🚚</div>
+                        <h3 style="font-size: 2rem; margin-bottom: 1.25rem; font-weight: 800; letter-spacing: -0.5px;">For Transport</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8; font-size: 1.05rem;">Join our network of transport providers. Deliver orders and grow your logistics business with Vendex.</p>
+                        <a href="transport-login.html" class="btn btn-primary" style="width: 100%; text-align: center;">Transport Portal</a>
+                    </div>
+                    <div style="background: white; padding: 3rem; border-radius: 24px; border: 1px solid var(--border-light); box-shadow: var(--shadow-xl); transition: all 0.3s ease;">
+                        <div style="font-size: 3.5rem; margin-bottom: 1.5rem;">🔐</div>
+                        <h3 style="font-size: 2rem; margin-bottom: 1.25rem; font-weight: 800; letter-spacing: -0.5px;">For Admins</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8; font-size: 1.05rem;">Manage the platform, verify users, and oversee operations. Secure access for administrators only.</p>
+                        <a href="admin-login.html" class="btn btn-primary" style="width: 100%; text-align: center;">Admin Login</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section style="margin-top: 6rem; margin-bottom: 6rem;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 4rem 3rem; border-radius: 24px; box-shadow: var(--shadow-2xl);">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; text-align: center;">
+                        <div>
+                            <div style="font-size: 3.5rem; font-weight: 900; color: white; margin-bottom: 0.5rem;">1000+</div>
+                            <div style="color: rgba(255, 255, 255, 0.9); font-size: 1.1rem; font-weight: 500;">Active Users</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 3.5rem; font-weight: 900; color: white; margin-bottom: 0.5rem;">500+</div>
+                            <div style="color: rgba(255, 255, 255, 0.9); font-size: 1.1rem; font-weight: 500;">Products Listed</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 3.5rem; font-weight: 900; color: white; margin-bottom: 0.5rem;">100+</div>
+                            <div style="color: rgba(255, 255, 255, 0.9); font-size: 1.1rem; font-weight: 500;">Verified Sellers</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 3.5rem; font-weight: 900; color: white; margin-bottom: 0.5rem;">50+</div>
+                            <div style="color: rgba(255, 255, 255, 0.9); font-size: 1.1rem; font-weight: 500;">Transport Partners</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Premium Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Vendex</h4>
+                    <p style="line-height: 1.8;">Your trusted marketplace for quality products and reliable service. Building the future of e-commerce.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <p><a href="buyer-login.html">Shop Now</a></p>
+                    <p><a href="buyer-register.html">Create Account</a></p>
+                    <p><a href="#features">Features</a></p>
+                    <p><a href="#about">About Us</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>For Business</h4>
+                    <p><a href="seller-login.html">Become a Seller</a></p>
+                    <p><a href="transport-login.html">Transport Services</a></p>
+                    <p><a href="seller-register.html">Register Business</a></p>
+                    <p><a href="admin-login.html">Admin Login</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: kathir2735@gmail.com</p>
+                    <p>Phone: +91 6381413832</p>
+                    <p style="margin-top: 1rem;">Follow Us:<br>
+                    <span style="font-size: 1.5rem; letter-spacing: 0.5rem;">
+                        <a id="instagram" href="https://www.instagram.com/hyy_.iamkr27_" target="_blank" style="text-decoration: none; display: inline-block; margin-right: 15px;" title="Instagram">
+                            <img src="https://cdn-icons-png.flaticon.com/128/174/174855.png" alt="Instagram" width="30" height="30" style="vertical-align: middle;">
+                        </a>
+                        <a href="mailto:kathir2735@gmail.com" style="text-decoration: none; display: inline-block;" title="Email">
+                            <img src="https://cdn-icons-png.flaticon.com/128/732/732200.png" alt="Gmail" width="30" height="30" style="vertical-align: middle;">
+                        </a>
+                    </span>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Vendex. All rights reserved. | Built with ❤️ using HTML, CSS & JavaScript</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Check if user is already logged in and redirect
+        checkAndRedirectSession();
+
+        // Hamburger menu functionality
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const sidebarMenu = document.getElementById('sidebarMenu');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const sidebarClose = document.getElementById('sidebarClose');
+
+        function openSidebar() {
+            sidebarMenu.classList.add('active');
+            sidebarOverlay.classList.add('active');
+            hamburgerBtn.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSidebar() {
+            sidebarMenu.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+            hamburgerBtn.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        hamburgerBtn.addEventListener('click', openSidebar);
+        sidebarClose.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+        // Close sidebar on link click
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', closeSidebar);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    closeSidebar();
+                }
+            });
+        });
+
+        // Add scroll animation effects
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all product cards
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-section');
+            if (hero && scrolled < hero.offsetHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>

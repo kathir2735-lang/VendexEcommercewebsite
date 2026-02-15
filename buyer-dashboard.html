@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Dashboard - Vendex</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="dashboard-title">
+                <h1>🛍️ Buyer Dashboard</h1>
+            </div>
+            <div class="user-info">
+                <span class="user-name" id="buyerName"></span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">📦</span>
+                    </div>
+                    <div class="stat-value" id="availableProducts">0</div>
+                    <div class="stat-label">Available Products</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">🛒</span>
+                    </div>
+                    <div class="stat-value" id="myOrdersCount">0</div>
+                    <div class="stat-label">My Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">💰</span>
+                    </div>
+                    <div class="stat-value" id="totalSpent">₹0</div>
+                    <div class="stat-label">Total Spent</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">🚚</span>
+                    </div>
+                    <div class="stat-value" id="inTransit">0</div>
+                    <div class="stat-label">In Transit</div>
+                </div>
+            </div>
+
+            <!-- Browse Products Section with Search & Filter -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Browse Products</h2>
+                </div>
+                
+                <!-- Search and Filter Controls -->
+                <div class="search-container" style="margin-bottom: 2rem;">
+                    <input type="text" class="search-input" id="productSearchInput" placeholder="🔍 Search products..." onkeyup="handleProductSearch(this.value)">
+                    <select class="filter-select" id="priceFilterSelect" onchange="handlePriceFilter(this.value)">
+                        <option value="all">All Prices</option>
+                        <option value="low-price">Under ₹1,000</option>
+                        <option value="mid-price">₹1,000 - ₹5,000</option>
+                        <option value="high-price">Above ₹5,000</option>
+                    </select>
+                </div>
+                
+                <div class="product-grid" id="productsGrid"></div>
+            </div>
+
+            <!-- My Orders Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">My Orders</h2>
+                </div>
+                <div class="search-container" style="margin-bottom: 2rem;">
+                    <input type="text" class="search-input" placeholder="🔍 Search orders..." onkeyup="searchInTable(this.value, 'ordersTable')">
+                </div>
+                <div class="table-container">
+                    <table id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Product</th>
+                                <th>Seller</th>
+                                <th>Quantity</th>
+                                <th>Total Price</th>
+                                <th>Transport Status</th>
+                                <th>Order Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirm Order</h3>
+                <button class="close-modal" onclick="closeOrderModal()">×</button>
+            </div>
+            <div id="orderDetails"></div>
+            <form id="orderForm">
+                <input type="hidden" id="orderProductId">
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" min="1" value="1" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-full">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        const currentUser = getCurrentUser();
+        if (!currentUser || currentUser.role !== 'buyer') {
+            window.location.href = 'buyer-login.html';
+        }
+        document.getElementById('buyerName').textContent = currentUser.name;
+
+        let allProductsCache = [];
+        let filteredProducts = [];
+
+        function loadDashboard() {
+            loadStats();
+            loadProducts();
+            loadOrders();
+        }
+
+        function loadStats() {
+            const products = getApprovedProducts();
+            const orders = getOrdersByBuyer(currentUser.id);
+            const totalSpent = orders.reduce((sum, order) => sum + order.totalPrice, 0);
+            const inTransit = orders.filter(o => o.transportBooked).length;
+
+            document.getElementById('availableProducts').textContent = products.length;
+            document.getElementById('myOrdersCount').textContent = orders.length;
+            document.getElementById('totalSpent').textContent = `₹${totalSpent.toLocaleString('en-IN')}`;
+            document.getElementById('inTransit').textContent = inTransit;
+        }
+
+        function loadProducts() {
+            allProductsCache = getApprovedProducts();
+            filteredProducts = [...allProductsCache];
+            displayProducts(filteredProducts);
+        }
+
+        function displayProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            if (products.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔍</div><p>No products found</p></div>';
+                return;
+            }
+            grid.innerHTML = products.map(product => {
+                const seller = getSellerById(product.sellerId);
+                return `
+                    <div class="product-card">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">${product.name}</h3>
+                            <p class="product-description">${product.description}</p>
+                            <div class="product-price">₹${product.price.toLocaleString('en-IN')}</div>
+                            <p class="product-seller">Sold by: ${seller ? seller.businessName : 'Unknown'}</p>
+                            <button class="btn-action" onclick="openOrderModal('${product.id}')">Order Now</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        const handleProductSearch = debounce(function(searchTerm) {
+            searchTerm = searchTerm.toLowerCase();
+            if (!searchTerm) {
+                const priceFilter = document.getElementById('priceFilterSelect').value;
+                filteredProducts = filterProducts(priceFilter, allProductsCache);
+            } else {
+                filteredProducts = allProductsCache.filter(product => 
+                    product.name.toLowerCase().includes(searchTerm) ||
+                    product.description.toLowerCase().includes(searchTerm)
+                );
+            }
+            displayProducts(filteredProducts);
+        }, 300);
+
+        function handlePriceFilter(criteria) {
+            filteredProducts = filterProducts(criteria, allProductsCache);
+            const searchTerm = document.getElementById('productSearchInput').value;
+            if (searchTerm) {
+                handleProductSearch(searchTerm);
+            } else {
+                displayProducts(filteredProducts);
+            }
+        }
+
+        function loadOrders() {
+            const orders = getOrdersByBuyer(currentUser.id);
+            const tbody = document.getElementById('ordersTableBody');
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><div class="empty-state-icon">🛒</div><p>No orders yet</p></div></td></tr>';
+                return;
+            }
+            tbody.innerHTML = orders.map(order => {
+                const product = getProductById(order.productId);
+                const seller = getSellerById(order.sellerId);
+                return `
+                    <tr>
+                        <td>${order.id.substring(0, 8)}...</td>
+                        <td>${product ? product.name : 'Unknown'}</td>
+                        <td>${seller ? seller.businessName : 'Unknown'}</td>
+                        <td>${order.quantity}</td>
+                        <td>₹${order.totalPrice.toFixed(2)}</td>
+                        <td>${order.transportBooked ? '<span class="status-badge status-approved">In Transit</span>' : '<span class="status-badge status-pending">Processing</span>'}</td>
+                        <td>${new Date(order.createdAt).toLocaleDateString()}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openOrderModal(productId) {
+            const product = getProductById(productId);
+            const seller = getSellerById(product.sellerId);
+            document.getElementById('orderProductId').value = productId;
+            document.getElementById('quantity').value = 1;
+            document.getElementById('orderDetails').innerHTML = `
+                <div style="margin-bottom: 1.5rem;">
+                    <img src="${product.image}" alt="${product.name}" style="width: 100%; border-radius: 10px; margin-bottom: 1rem;">
+                    <h3 style="margin-bottom: 0.5rem;">${product.name}</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">${product.description}</p>
+                    <p style="font-size: 1.5rem; font-weight: 700; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">₹${product.price.toFixed(2)}</p>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Seller: ${seller ? seller.businessName : 'Unknown'}</p>
+                </div>
+            `;
+            document.getElementById('orderModal').classList.add('active');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const productId = document.getElementById('orderProductId').value;
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const result = placeOrder(productId, currentUser.id, quantity);
+            if (result.success) {
+                showToast('Order placed successfully!', 'success');
+                closeOrderModal();
+                loadDashboard();
+            } else {
+                showToast(result.message, 'error');
+            }
+        });
+
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        loadDashboard();
+    </script>
+</body>
+</html>
